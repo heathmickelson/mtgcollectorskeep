@@ -1,23 +1,33 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import Header from './components/Header'
-import Footer from './components/Footer'
-import Navbar from './components/Navbar'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute'
+import Layout from './components/Layout/Layout'
+import LoginPage from './pages/LoginPage'
+import HomePage from './pages/HomePage'
+import CollectionPage from './pages/CollectionPage'
+import DecksPage from './pages/DecksPage'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+const queryClient = new QueryClient()
 
+// Route tree: /login is public; everything inside ProtectedRoute requires login
+// and is rendered inside Layout (header + footer).
+export default function App() {
   return (
-    <>
-      <Header />
-
-
-      <Footer />
-    </>
+    <QueryClientProvider client={queryClient}>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route element={<ProtectedRoute />}>
+            <Route element={<Layout />}>
+              <Route index element={<HomePage />} />
+              <Route path="collection" element={<CollectionPage />} />
+              <Route path="decks" element={<DecksPage />} />
+            </Route>
+          </Route>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </QueryClientProvider>
   )
 }
-
-export default App

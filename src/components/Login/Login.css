@@ -1,0 +1,5 @@
+.login { display: flex; flex-direction: column; gap: 0.75rem; width: 260px; }
+.login__field { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.9rem; text-align: left; }
+.login__field input { padding: 0.5rem; border-radius: 4px; border: 1px solid #555; }
+.login__error { color: #e66; margin: 0; font-size: 0.85rem; }
+.login__submit { padding: 0.5rem; border-radius: 4px; border: none; background: #6b4fd8; color: #fff; cursor: pointer; }

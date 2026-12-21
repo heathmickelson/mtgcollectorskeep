@@ -1,0 +1,4 @@
+.navbar { display: flex; gap: 1rem; align-items: center; }
+.navbar__link { color: #ccc; text-decoration: none; padding: 0.25rem 0.5rem; border-radius: 4px; }
+.navbar__link.active, .navbar__link:hover { color: #fff; background: #2f2f3d; }
+.navbar__logout { background: none; border: 1px solid #555; color: #ccc; padding: 0.25rem 0.75rem; border-radius: 4px; cursor: pointer; }
