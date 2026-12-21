@@ -1,0 +1,6 @@
+.card-info { padding: 0.4rem 0.1rem; font-size: 0.85rem; text-align: left; }
+.card-info__row { display: flex; justify-content: space-between; gap: 0.5rem; }
+.card-info__name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-info__price { color: #6c6; font-weight: 600; }
+.card-info__sub { color: #888; font-size: 0.75rem; }
+.card-info__folder { width: 100%; margin-top: 0.3rem; font-size: 0.75rem; }
