@@ -1,0 +1,7 @@
+.deck-cards { list-style: none; padding: 0; margin: 0; text-align: left; }
+.deck-cards__row { display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0; border-bottom: 1px solid #333; }
+.deck-cards__qty { width: 2rem; color: #aaa; }
+.deck-cards__name { flex: 1; }
+.deck-cards__price { color: #6c6; font-size: 0.85rem; }
+.deck-cards__row button { width: 1.6rem; cursor: pointer; }
+.deck-cards__empty { color: #888; }

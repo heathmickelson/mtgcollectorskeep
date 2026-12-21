@@ -1,0 +1,4 @@
+.decks-page { text-align: left; }
+.decks-page__add { width: 200px; min-height: 200px; border: 2px dashed #555; border-radius: 8px; background: none; color: #aaa; font-size: 3rem; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.decks-page__add span { font-size: 0.9rem; }
+.decks-page__add:hover { border-color: #6b4fd8; color: #fff; }

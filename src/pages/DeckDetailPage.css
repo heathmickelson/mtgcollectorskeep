@@ -1,0 +1,7 @@
+.deck-detail { text-align: left; }
+.deck-detail__head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.deck-detail__head h2 { margin: 0; }
+.deck-detail__meta { color: #888; }
+.deck-detail__actions { display: flex; gap: 0.5rem; }
+.deck-detail__body { display: grid; grid-template-columns: minmax(240px, 1fr) 2fr; gap: 2rem; align-items: start; }
+@media (max-width: 800px) { .deck-detail__body { grid-template-columns: 1fr; } }

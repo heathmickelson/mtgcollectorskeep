@@ -6,6 +6,7 @@ import LoginPage from './pages/LoginPage'
 import HomePage from './pages/HomePage'
 import CollectionPage from './pages/CollectionPage'
 import DecksPage from './pages/DecksPage'
+import DeckDetailPage from './pages/DeckDetailPage'
 import './App.css'
 
 const queryClient = new QueryClient()
@@ -23,6 +24,7 @@ export default function App() {
               <Route index element={<HomePage />} />
               <Route path="collection" element={<CollectionPage />} />
               <Route path="decks" element={<DecksPage />} />
+              <Route path="decks/:id" element={<DeckDetailPage />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
