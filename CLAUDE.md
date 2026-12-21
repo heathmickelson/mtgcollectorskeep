@@ -2,7 +2,7 @@
 - React 19 + Vite, plain JavaScript (JSX). Function components only.
 - Structure: src/components/<Name>/<Name>.jsx + <Name>.css, src/pages, src/store (Zustand),
   src/services (storage/Scryfall/CSV), src/hooks, src/utils.
-- Backend is mocked with localStorage (Zustand persist). Keep storage logic in store/services so a real server can replace it.
+- Backend is mocked with localStorage (Zustand persist). Collection/deck data is per-user via services/userStorage.js; mock accounts in services/accounts.js. Keep storage logic in store/services so a real server can replace it.
 - Server data (Scryfall): TanStack Query. Client state: Zustand.
 - No useEffect for data fetching. No manual useMemo/useCallback unless profiled.
 - Tests live next to files (*.test.jsx) using Vitest + Testing Library.

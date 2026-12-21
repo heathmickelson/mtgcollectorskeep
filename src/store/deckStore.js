@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { userStorage } from '../services/userStorage'
 import { canAddCard } from '../utils/formats'
 
 // Deck shape: { id, name, format, createdAt, cards: { [scryfallId]: { card, quantity } } }
@@ -41,6 +42,6 @@ export const useDeckStore = create(
         })
       },
     }),
-    { name: 'ck-decks' },
+    { name: 'ck-decks', storage: userStorage },
   ),
 )

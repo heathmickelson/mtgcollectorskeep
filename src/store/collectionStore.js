@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { userStorage } from '../services/userStorage'
 
 // One entry per printing + foil. Shape:
 // { key, scryfallId, name, setCode, foil, quantity, purchasePrice, folderId, dateAdded, card }
@@ -48,6 +49,6 @@ export const useCollectionStore = create(
       assignToFolder: (key, folderId) =>
         set((s) => ({ entries: { ...s.entries, [key]: { ...s.entries[key], folderId } } })),
     }),
-    { name: 'ck-collection' },
+    { name: 'ck-collection', storage: userStorage },
   ),
 )

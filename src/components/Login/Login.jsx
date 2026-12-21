@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router'
 import { useAuthStore } from '../../store/authStore'
 import './Login.css'
 
-// Small login form. Mock auth: accepts any non-empty username + password.
+// Small login form. First login with a new username creates the account.
 export default function Login() {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
@@ -11,14 +11,15 @@ export default function Login() {
   const login = useAuthStore((s) => s.login)
   const navigate = useNavigate()
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     if (!username.trim() || !password) {
       setError('Enter a username and password.')
       return
     }
-    login(username.trim())
-    navigate('/')
+    const loginError = await login(username, password)
+    if (loginError) setError(loginError)
+    else navigate('/')
   }
 
   return (
