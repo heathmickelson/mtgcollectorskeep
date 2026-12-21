@@ -1,0 +1,2 @@
+.folder-list__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.folder-list__grid { display: flex; flex-wrap: wrap; gap: 1rem; }

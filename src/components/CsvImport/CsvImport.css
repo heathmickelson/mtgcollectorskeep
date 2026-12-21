@@ -1,0 +1,4 @@
+.csv-import { display: flex; align-items: center; gap: 0.75rem; }
+.csv-import__button { padding: 0.5rem 1rem; border-radius: 4px; background: #6b4fd8; color: #fff; cursor: pointer; }
+.csv-import__error { color: #e66; }
+.csv-import__ok { color: #6c6; }

@@ -1,0 +1,3 @@
+.collection-value { display: flex; flex-direction: column; }
+.collection-value__amount { font-size: 2rem; font-weight: 700; }
+.collection-value__label { color: #888; font-size: 0.9rem; }
