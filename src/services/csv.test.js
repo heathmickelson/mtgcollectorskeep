@@ -14,3 +14,13 @@ describe('parseManaBox', () => {
     expect(parseManaBox(csv)[0]).toMatchObject({ name: 'Forest', foil: true, quantity: 3, scryfallId: 'abc' })
   })
 })
+
+describe('export', () => {
+  it('collection rows round-trip through parseManaBox', async () => {
+    const { collectionToRows } = await import('./csv')
+    const Papa = (await import('papaparse')).default
+    const entries = [{ name: 'Forest', setCode: 'DDL', foil: true, quantity: 2, scryfallId: 'abc', folderId: 'f1' }]
+    const csv = Papa.unparse(collectionToRows(entries, [{ id: 'f1', name: 'Lands' }]))
+    expect(parseManaBox(csv)[0]).toMatchObject({ name: 'Forest', foil: true, quantity: 2, binder: 'Lands' })
+  })
+})

@@ -5,3 +5,4 @@
 .deck-detail__actions { display: flex; gap: 0.5rem; }
 .deck-detail__body { display: grid; grid-template-columns: minmax(240px, 1fr) 2fr; gap: 2rem; align-items: start; }
 @media (max-width: 800px) { .deck-detail__body { grid-template-columns: 1fr; } }
+.deck-detail__play { padding: 0.35rem 1rem; border-radius: 4px; background: #2e9d5b; color: #fff; text-decoration: none; }

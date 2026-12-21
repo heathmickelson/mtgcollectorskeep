@@ -3,6 +3,8 @@ import { useCollectionStore } from '../store/collectionStore'
 import { sortCards, SORT_OPTIONS } from '../utils/sortCards'
 import SortSelect from '../components/SortSelect/SortSelect'
 import CardDisplay from '../components/Card/CardDisplay'
+import ExportButton from '../components/ExportButton/ExportButton'
+import { collectionToRows } from '../services/csv'
 import './CollectionPage.css'
 
 export default function CollectionPage() {
@@ -29,6 +31,7 @@ export default function CollectionPage() {
         <div className="collection-page__controls">
           <SortSelect label="Folder" value={folder} options={folderOptions} onChange={setFolder} />
           <SortSelect label="Sort" value={sortBy} options={SORT_OPTIONS} onChange={setSortBy} />
+          <ExportButton filename="collection.csv" getRows={() => collectionToRows(visible, folders)} />
         </div>
       </div>
       <CardDisplay entries={visible} folders={folders} onFolderChange={assignToFolder} />

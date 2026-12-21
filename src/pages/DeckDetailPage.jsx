@@ -1,8 +1,10 @@
-import { useParams, useNavigate, Navigate } from 'react-router'
+import { useParams, useNavigate, Navigate, Link } from 'react-router'
 import { useDeckStore } from '../store/deckStore'
 import { getFormat, deckCount } from '../utils/formats'
 import DeckCardList from '../components/DeckCardList/DeckCardList'
 import CardSearch from '../components/CardSearch/CardSearch'
+import ExportButton from '../components/ExportButton/ExportButton'
+import { deckToRows } from '../services/csv'
 import './DeckDetailPage.css'
 
 export default function DeckDetailPage() {
@@ -28,7 +30,8 @@ export default function DeckDetailPage() {
           <span className="deck-detail__meta">{format.label} · {deckCount(deck)}/{format.size} cards</span>
         </div>
         <div className="deck-detail__actions">
-          {/* Play button is wired up in Phase 5 */}
+          <Link to={`/decks/${deck.id}/play`} className="deck-detail__play">▶ Play</Link>
+          <ExportButton filename={`${deck.name}.csv`} getRows={() => deckToRows(deck)} />
           <button type="button" onClick={handleDelete}>Delete deck</button>
         </div>
       </div>
