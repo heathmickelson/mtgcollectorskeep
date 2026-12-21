@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useSearchParams } from 'react-router'
 import { useCollectionStore } from '../store/collectionStore'
 import { sortCards, SORT_OPTIONS } from '../utils/sortCards'
 import SortSelect from '../components/SortSelect/SortSelect'
+import FolderList from '../components/FolderList/FolderList'
 import CardDisplay from '../components/Card/CardDisplay'
 import ExportButton from '../components/ExportButton/ExportButton'
 import { collectionToRows } from '../services/csv'
@@ -9,29 +10,27 @@ import './CollectionPage.css'
 
 export default function CollectionPage() {
   const { entries, folders, assignToFolder } = useCollectionStore()
-  const [sortBy, setSortBy] = useState('price')
-  const [folder, setFolder] = useState('all')
+  // Folder + sort live in the URL (?folder=…&sort=…) so links from Home can pre-select a folder.
+  const [params, setParams] = useSearchParams()
+  const folder = params.get('folder') ?? 'all'
+  const sortBy = params.get('sort') ?? 'price'
+  const update = (key, value) => setParams((p) => { p.set(key, value); return p }, { replace: true })
 
-  // Filter by folder, then sort. Cheap enough to do every render.
+  const all = Object.values(entries)
   const visible = sortCards(
-    Object.values(entries).filter((e) =>
-      folder === 'all' ? true : folder === 'unfiled' ? !e.folderId : e.folderId === folder),
+    all.filter((e) => (folder === 'all' ? true : folder === 'unfiled' ? !e.folderId : e.folderId === folder)),
     sortBy,
   )
-  const folderOptions = [
-    { value: 'all', label: 'All cards' },
-    ...folders.map((f) => ({ value: f.id, label: f.name })),
-    { value: 'unfiled', label: 'Unfiled' },
-  ]
+  const folderName = folder === 'all' ? 'All cards' : folder === 'unfiled' ? 'Unfiled' : folders.find((f) => f.id === folder)?.name
 
   return (
     <div className="collection-page">
+      <FolderList entries={all} selectedId={folder} onSelect={(id) => update('folder', id)} showAll />
       <div className="collection-page__bar">
-        <h2>Collection</h2>
+        <h2>{folderName ?? 'Collection'}</h2>
         <div className="collection-page__controls">
-          <SortSelect label="Folder" value={folder} options={folderOptions} onChange={setFolder} />
-          <SortSelect label="Sort" value={sortBy} options={SORT_OPTIONS} onChange={setSortBy} />
-          <ExportButton filename="collection.csv" getRows={() => collectionToRows(visible, folders)} />
+          <SortSelect label="Sort" value={sortBy} options={SORT_OPTIONS} onChange={(v) => update('sort', v)} />
+          <ExportButton filename={`${folderName ?? 'collection'}.csv`} getRows={() => collectionToRows(visible, folders)} />
         </div>
       </div>
       <CardDisplay entries={visible} folders={folders} onFolderChange={assignToFolder} />

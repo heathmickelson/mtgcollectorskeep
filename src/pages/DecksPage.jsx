@@ -6,7 +6,7 @@ import NewDeckModal from '../components/NewDeckModal/NewDeckModal'
 import './DecksPage.css'
 
 export default function DecksPage() {
-  const { decks, createDeck } = useDeckStore()
+  const { decks, createDeck, setBracket } = useDeckStore()
   const [open, setOpen] = useState(false)
   const navigate = useNavigate()
 
@@ -15,7 +15,7 @@ export default function DecksPage() {
   return (
     <div className="decks-page">
       <h2>Decks</h2>
-      <DeckList decks={decks}>
+      <DeckList decks={decks} onBracketChange={setBracket}>
         <button type="button" className="decks-page__add" onClick={() => setOpen(true)}>+<span>Add deck</span></button>
       </DeckList>
       {open && <NewDeckModal onCreate={handleCreate} onClose={() => setOpen(false)} />}

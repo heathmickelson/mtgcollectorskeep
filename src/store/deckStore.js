@@ -28,6 +28,8 @@ export const useDeckStore = create(
           [card.id]: { card, quantity: (cards[card.id]?.quantity ?? 0) + 1 },
         }))
       },
+      setBracket: (deckId, bracket) =>
+        set((s) => ({ decks: s.decks.map((d) => (d.id === deckId ? { ...d, bracket } : d)) })),
       setCommander: (deckId, cardId) =>
         set((s) => ({ decks: s.decks.map((d) => (d.id === deckId ? { ...d, commanderId: cardId } : d)) })),
 

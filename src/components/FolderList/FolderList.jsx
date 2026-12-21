@@ -3,9 +3,22 @@ import NewFolderForm from '../NewFolderForm/NewFolderForm'
 import { useCollectionStore } from '../../store/collectionStore'
 import './FolderList.css'
 
-export default function FolderList({ entries }) {
+// Folder tiles + "+ Folder" form. Pass onSelect to make tiles clickable;
+// showAll adds an "All cards" tile (id 'all'). Unfiled cards get an 'unfiled' tile.
+export default function FolderList({ entries, selectedId, onSelect, showAll = false }) {
   const { folders, createFolder, renameFolder, deleteFolder } = useCollectionStore()
   const unfiled = entries.filter((e) => !e.folderId)
+  const tile = (folder, list, editable) => (
+    <Folder
+      key={folder.id}
+      folder={folder}
+      entries={list}
+      selected={selectedId === folder.id}
+      onSelect={onSelect}
+      onRename={editable ? renameFolder : undefined}
+      onDelete={editable ? deleteFolder : undefined}
+    />
+  )
 
   return (
     <section className="folder-list">
@@ -14,16 +27,9 @@ export default function FolderList({ entries }) {
         <NewFolderForm onCreate={createFolder} />
       </div>
       <div className="folder-list__grid">
-        {folders.map((f) => (
-          <Folder
-            key={f.id}
-            folder={f}
-            entries={entries.filter((e) => e.folderId === f.id)}
-            onRename={renameFolder}
-            onDelete={deleteFolder}
-          />
-        ))}
-        {unfiled.length > 0 && <Folder folder={{ id: 'unfiled', name: 'Unfiled' }} entries={unfiled} />}
+        {showAll && tile({ id: 'all', name: 'All cards' }, entries, false)}
+        {folders.map((f) => tile(f, entries.filter((e) => e.folderId === f.id), true))}
+        {unfiled.length > 0 && tile({ id: 'unfiled', name: 'Unfiled' }, unfiled, false)}
       </div>
     </section>
   )
