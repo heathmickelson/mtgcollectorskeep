@@ -28,3 +28,12 @@ describe('playtestReducer', () => {
     expect(s.hand).toHaveLength(7) // 6 after playing + 1 drawn
   })
 })
+
+describe('commander playtest', () => {
+  it('puts the commander in the command zone, not the library', () => {
+    const s = newGame({ ...deck, commanderId: 'c', cards: { ...deck.cards, c: { card: { id: 'c' }, quantity: 1 } } })
+    expect(s.command.map((c) => c.uid)).toEqual(['c-0'])
+    expect(s.library.length + s.hand.length).toBe(60)
+    expect(playtestReducer(s, { type: 'play', uid: 'c-0' }).battlefield[0].uid).toBe('c-0')
+  })
+})

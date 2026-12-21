@@ -5,3 +5,7 @@
 .deck-cards__price { color: #6c6; font-size: 0.85rem; }
 .deck-cards__row button { width: 1.6rem; cursor: pointer; }
 .deck-cards__empty { color: #888; }
+.deck-cards__row.is-off-color .deck-cards__name { color: #e66; text-decoration: line-through; }
+.deck-cards__row .deck-cards__star { background: none; border: none; color: #555; font-size: 1rem; }
+.deck-cards__row .deck-cards__star:disabled { visibility: hidden; }
+.deck-cards__row .deck-cards__star.is-on { color: #f5c542; }

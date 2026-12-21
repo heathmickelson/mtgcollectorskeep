@@ -27,13 +27,19 @@ export const useDeckStore = create(
           [card.id]: { card, quantity: (cards[card.id]?.quantity ?? 0) + 1 },
         }))
       },
-      removeCard: (deckId, cardId) =>
+      setCommander: (deckId, cardId) =>
+        set((s) => ({ decks: s.decks.map((d) => (d.id === deckId ? { ...d, commanderId: cardId } : d)) })),
+
+      removeCard: (deckId, cardId) => {
+        const deck = get().decks.find((d) => d.id === deckId)
+        if (deck?.commanderId === cardId && deck.cards[cardId].quantity === 1) get().setCommander(deckId, null)
         get()._updateCards(deckId, (cards) => {
           const next = { ...cards }
           if (next[cardId].quantity > 1) next[cardId] = { ...next[cardId], quantity: next[cardId].quantity - 1 }
           else delete next[cardId]
           return next
-        }),
+        })
+      },
     }),
     { name: 'ck-decks' },
   ),

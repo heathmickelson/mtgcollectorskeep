@@ -10,6 +10,7 @@ export function slimCard(c) {
     setName: c.set_name,
     releasedAt: c.released_at,
     typeLine: c.type_line ?? face?.type_line ?? '',
+    colorIdentity: c.color_identity ?? [],
     image: c.image_uris?.normal ?? face?.image_uris?.normal ?? null,
     priceUsd: Number(c.prices?.usd) || 0,
     priceFoil: Number(c.prices?.usd_foil) || 0,
@@ -37,8 +38,10 @@ export async function fetchCardsByIds(ids) {
 }
 
 // Search cards legal in a format. Scryfall answers 404 when nothing matches.
-export async function searchCards(query, format) {
-  const q = encodeURIComponent(`${query} f:${format}`)
+// identity (optional): commander colors, e.g. ['G','U']. Adds Scryfall's id<= filter.
+export async function searchCards(query, format, identity) {
+  const idFilter = identity ? ` id<=${identity.join('') || 'c'}` : ''
+  const q = encodeURIComponent(`${query} f:${format}${idFilter}`)
   const res = await fetch(`${API}/cards/search?q=${q}&order=name`, { headers: { Accept: 'application/json' } })
   if (res.status === 404) return []
   if (!res.ok) throw new Error(`Scryfall error ${res.status}`)

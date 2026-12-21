@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { canAddCard } from './formats'
+import { canAddCard, canBeCommander } from './formats'
 
 const bolt = { id: '1', name: 'Bolt', typeLine: 'Instant', legalities: {} }
 const forest = { id: '2', name: 'Forest', typeLine: 'Basic Land — Forest', legalities: {} }
@@ -14,5 +14,21 @@ describe('canAddCard', () => {
   it('allows up to 4 in 60-card formats', () => {
     expect(canAddCard(deck('modern', { 1: { card: bolt, quantity: 3 } }), bolt)).toBe(true)
     expect(canAddCard(deck('modern', { 1: { card: bolt, quantity: 4 } }), bolt)).toBe(false)
+  })
+})
+
+describe('commander + color identity', () => {
+  const atraxa = { id: 'c', name: 'Atraxa', typeLine: 'Legendary Creature — Phyrexian', colorIdentity: ['W', 'U', 'B', 'G'], legalities: {} }
+  const redCard = { id: 'r', name: 'Shock', typeLine: 'Instant', colorIdentity: ['R'], legalities: {} }
+  const blueCard = { id: 'u', name: 'Opt', typeLine: 'Instant', colorIdentity: ['U'], legalities: {} }
+  const d = { format: 'commander', commanderId: 'c', cards: { c: { card: atraxa, quantity: 1 } } }
+
+  it('identifies commander-eligible cards', () => {
+    expect(canBeCommander(atraxa, 'commander')).toBe(true)
+    expect(canBeCommander(redCard, 'commander')).toBe(false)
+  })
+  it('blocks cards outside the identity', () => {
+    expect(canAddCard(d, redCard)).toBe(false)
+    expect(canAddCard(d, blueCard)).toBe(true)
   })
 })

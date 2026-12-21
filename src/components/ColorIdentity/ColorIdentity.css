@@ -1,0 +1,4 @@
+.color-identity { display: inline-flex; gap: 0.2rem; }
+.pip { display: inline-grid; place-items: center; width: 1.2rem; height: 1.2rem; border-radius: 50%; font-size: 0.7rem; font-weight: 700; color: #111; }
+.pip--W { background: #f8f3d6; } .pip--U { background: #9ccbea; } .pip--B { background: #a89f9b; }
+.pip--R { background: #ef9a7f; } .pip--G { background: #93c9a0; } .pip--C { background: #ccc; }

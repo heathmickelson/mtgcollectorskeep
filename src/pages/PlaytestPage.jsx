@@ -23,6 +23,12 @@ function Playtest({ deck }) {
           <button type="button" onClick={() => dispatch({ type: 'reset', deck })}>New game</button>
         </div>
       </div>
+      {state.command.length > 0 && (
+        <>
+          <h3>Command zone</h3>
+          <Hand cards={state.command} onPlay={(uid) => dispatch({ type: 'play', uid })} />
+        </>
+      )}
       <h3>Battlefield</h3>
       <Battlefield cards={state.battlefield} onTap={(uid) => dispatch({ type: 'tap', uid })} />
       <h3>Hand ({state.hand.length})</h3>
