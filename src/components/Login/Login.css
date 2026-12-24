@@ -3,3 +3,5 @@
 .login__field input { padding: 0.5rem; border-radius: 4px; border: 1px solid #555; }
 .login__error { color: #e66; margin: 0; font-size: 0.85rem; }
 .login__submit { padding: 0.5rem; border-radius: 4px; border: none; background: #6b4fd8; color: #fff; cursor: pointer; }
+.login__info { color: #6c6; margin: 0; font-size: 0.85rem; }
+.login__switch { background: none; border: none; color: #9a86f0; cursor: pointer; font-size: 0.85rem; }

@@ -19,7 +19,7 @@ export default function CsvImport() {
       const ids = [...new Set(rows.map((r) => r.scryfallId))]
       // Pass a callback; fetchCardsByIds calls it after every batch to update the count.
       const cards = await fetchCardsByIds(ids, (done, total) => setProgress({ done, total }))
-      importRows(rows, cards)
+      await importRows(rows, cards) // saves to Supabase; throws if that fails
       return rows.length
     },
     // onSettled runs after success OR failure: clear the counter either way.

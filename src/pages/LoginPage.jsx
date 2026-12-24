@@ -1,6 +1,7 @@
 import { Navigate } from 'react-router'
 import Login from '../components/Login/Login'
 import { useAuthStore } from '../store/authStore'
+import { isSupabaseConfigured } from '../services/supabase'
 import './LoginPage.css'
 
 export default function LoginPage() {
@@ -10,7 +11,9 @@ export default function LoginPage() {
   return (
     <div className="login-page">
       <h1>Collectors Keep</h1>
-      <Login />
+      {isSupabaseConfigured
+        ? <Login />
+        : <p>Supabase isn't set up yet: copy <code>.env.example</code> to <code>.env.local</code>, add your keys, and restart <code>npm run dev</code>.</p>}
     </div>
   )
 }

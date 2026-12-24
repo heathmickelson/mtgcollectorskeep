@@ -1,13 +1,12 @@
 import { NavLink, useNavigate } from 'react-router'
-import { useAuthStore } from '../../store/authStore'
+import { signOut } from '../../store/authStore'
 import './Navbar.css'
 
 export default function Navbar() {
-  const logout = useAuthStore((s) => s.logout)
   const navigate = useNavigate()
 
-  const handleLogout = () => {
-    logout()
+  const handleLogout = async () => {
+    await signOut()
     navigate('/login')
   }
 

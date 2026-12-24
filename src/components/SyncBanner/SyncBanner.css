@@ -1,0 +1,2 @@
+.sync-banner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.5rem 1.5rem; background: #5a1e1e; color: #fdd; }
+.sync-banner button { background: none; border: none; color: inherit; font-size: 1.2rem; cursor: pointer; }

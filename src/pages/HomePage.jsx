@@ -15,7 +15,7 @@ export default function HomePage() {
     <div className="home">
       <div className="home__top">
         <div>
-          <h2>Hello, {user.username}!</h2>
+          <h2>Hello, {user.name}!</h2>
           <CollectionValue entries={entries} />
         </div>
         <CsvImport />

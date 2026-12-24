@@ -18,13 +18,13 @@ const renderAt = () =>
 
 describe('ProtectedRoute', () => {
   it('redirects to /login when logged out', () => {
-    useAuthStore.setState({ user: null })
+    useAuthStore.setState({ user: null, ready: true })
     renderAt()
     expect(screen.getByText('login page')).toBeInTheDocument()
   })
 
   it('renders the page when logged in', () => {
-    useAuthStore.setState({ user: { username: 'a' } })
+    useAuthStore.setState({ user: { id: '1', name: 'a' }, ready: true })
     renderAt()
     expect(screen.getByText('secret')).toBeInTheDocument()
   })
