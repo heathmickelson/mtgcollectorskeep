@@ -7,9 +7,9 @@
   overflow: hidden;
   transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry));
   transition: transform 0.15s ease-out, box-shadow 0.15s;
-  will-change: transform;
 }
-.card:hover { box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45); transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.04); }
+/* will-change only while hovered: on every card it would make the GPU keep thousands of layers. */
+.card:hover { will-change: transform; box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45); transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.04); }
 /* Soft glare that follows the cursor. */
 .card::after {
   content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.2s;

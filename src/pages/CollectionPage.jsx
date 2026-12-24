@@ -33,7 +33,8 @@ export default function CollectionPage() {
           <ExportButton filename={`${folderName ?? 'collection'}.csv`} getRows={() => collectionToRows(visible, folders)} />
         </div>
       </div>
-      <CardDisplay entries={visible} folders={folders} onFolderChange={assignToFolder} />
+      {/* key resets paging to the first 120 cards when the folder or sort changes */}
+      <CardDisplay key={`${folder}-${sortBy}`} entries={visible} folders={folders} onFolderChange={assignToFolder} />
     </div>
   )
 }

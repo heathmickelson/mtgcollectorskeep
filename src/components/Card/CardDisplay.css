@@ -1,2 +1,9 @@
 .card-display { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1.5rem 1rem; }
+/* content-visibility: the browser skips drawing cards that are off-screen.
+   contain-intrinsic-size is the estimated size it reserves for them meanwhile. */
+/* Side effect: content-visibility clips anything drawn outside the item (the hover
+   shadow and 1.04 zoom). The padding gives them room; the negative margin cancels
+   the padding so the grid spacing looks the same. */
+.card-display__item { content-visibility: auto; contain-intrinsic-size: auto 350px; padding: 16px; margin: -16px; }
 .card-display__empty { color: #888; }
+.card-display__more { padding: 2rem; text-align: center; color: #888; }
